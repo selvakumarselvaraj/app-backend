@@ -1,5 +1,6 @@
 const _ = require("lodash");
 const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
 
 const userSchema = new mongoose.Schema({
     date: {
@@ -38,13 +39,7 @@ const userSchema = new mongoose.Schema({
         trim: true,
         default: ''
     },
-    hashed_password: {
-        type: String,
-        required: true,
-        trim: true,
-        default: ''
-    },
-    salt: {
+    password: {
         type: String,
         required: true,
         trim: true,
@@ -83,4 +78,11 @@ const userSchema = new mongoose.Schema({
     }
 })
 
-return userSchema;
+userSchema.pre("save", async function (next) {
+    if (!this.isModified("password")) return next();
+
+    const saltRounts = 11;
+    this.password = await bcrypt.hash(this.password, saltRounts);
+})
+
+module.exports = mongoose.model("User", userSchema);
