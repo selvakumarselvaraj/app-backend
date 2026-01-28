@@ -20,6 +20,8 @@
   },
   "homepage": "https://github.com/selvakumarselvaraj/app-backend#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bluebird": "^3.7.2",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "fs": "^0.0.1-security",
